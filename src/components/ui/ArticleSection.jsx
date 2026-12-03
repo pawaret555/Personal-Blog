@@ -1,0 +1,88 @@
+
+import { Search, ChevronDown } from "lucide-react"
+
+function ArticleSection() {
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-10 md:px-8 md:py-16">
+
+      <h2 className="text-2xl font-bold text-gray-900 mb-6">
+        Latest articles
+      </h2>
+
+      {/* Main Container */}
+      <div className="rounded-2xl bg-[#252525] p-4 md:p-6">
+
+        {/* Desktop Layout */}
+        <div className="hidden md:flex flex-wrap items-center justify-between gap-4">
+
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button className="rounded-lg bg-[#DCD9D5] px-4 py-3 text-sm text-gray-800">
+              Highlight
+            </button>
+
+            <button className="rounded-lg px-4 py-3 text-sm text-white">
+              Cat
+            </button>
+
+            <button className="rounded-lg px-4 py-3 text-sm text-white">
+              Inspiration
+            </button>
+
+            <button className="rounded-lg px-4 py-3 text-sm text-white">
+              General
+            </button>
+          </div>
+
+          {/* Search Input */}
+          <div className="flex w-full md:w-64 min-w-0 items-center rounded-lg border border-gray-300 bg-white px-3">
+            <input
+              type="text"
+              placeholder="Search"
+              className="w-full min-w-0 bg-transparent py-2 text-sm text-gray-800 outline-none"
+            />
+            <Search size={18} className="shrink-0 text-gray-500" />
+          </div>
+        </div>
+
+        {/* Mobile Layout */}
+        <div className="flex flex-col gap-5 md:hidden">
+
+          {/* Search Input */}
+          <div className="flex min-w-0 items-center rounded-xl border border-gray-300 bg-white px-4">
+            <input
+              type="text"
+              placeholder="Search"
+              className="w-full min-w-0 py-4 text-lg text-gray-800 outline-none"
+            />
+            <Search size={24} className="shrink-0 text-gray-800" />
+          </div>
+
+          {/* Category Select */}
+          <div>
+            <label className="mb-2 block text-lg text-white">
+              Category
+            </label>
+
+            <div className="relative">
+              <select className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-4 text-lg text-gray-800 outline-none">
+                <option>Highlight</option>
+                <option>Cat</option>
+                <option>Inspiration</option>
+                <option>General</option>
+              </select>
+
+              <ChevronDown
+                size={22}
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-800"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
+export default ArticleSection
