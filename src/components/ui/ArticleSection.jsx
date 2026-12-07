@@ -1,6 +1,6 @@
-
 import { Search, ChevronDown } from "lucide-react"
-
+import BlogCard from "./BlogCard"
+import { blogPosts } from "@/data/blogPosts";
 function ArticleSection() {
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 md:px-8 md:py-16">
@@ -79,8 +79,27 @@ function ArticleSection() {
             </div>
           </div>
         </div>
-
       </div>
+
+        
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+{blogPosts.map((post) => {
+    return (
+      <BlogCard
+        key={post.id}
+        image={post.image}
+        category={post.category}
+        title={post.title}
+        description={post.description}
+        author={post.author}
+        date={post.date}
+      />
+    );
+  })}
+</div>
+
+
+      
     </section>
   )
 }
