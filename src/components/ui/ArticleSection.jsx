@@ -1,6 +1,8 @@
-import { Search, ChevronDown } from "lucide-react"
+import { Search} from "lucide-react"
 import BlogCard from "./BlogCard"
 import { blogPosts } from "@/data/blogPosts";
+const categories = ["Highlight", "Cat", "Inspiration", "General"];
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
 function ArticleSection() {
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 md:px-8 md:py-16">
@@ -17,21 +19,20 @@ function ArticleSection() {
 
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
-            <button className="rounded-lg bg-[#DCD9D5] px-4 py-3 text-sm text-gray-800">
-              Highlight
-            </button>
-
-            <button className="rounded-lg px-4 py-3 text-sm text-white">
-              Cat
-            </button>
-
-            <button className="rounded-lg px-4 py-3 text-sm text-white">
-              Inspiration
-            </button>
-
-            <button className="rounded-lg px-4 py-3 text-sm text-white">
-              General
-            </button>
+          {categories.map((category) => {
+            return (
+                 <button
+                        key={category}
+                        className={`rounded-lg px-4 py-3 text-sm ${
+                        category === "Highlight"
+                        ? "bg-[#DCD9D5] text-gray-800"
+                        : "text-white"
+                     }`}
+                         >
+                   {category}
+                 </button>
+                    );
+                  })}
           </div>
 
           {/* Search Input */}
@@ -64,19 +65,21 @@ function ArticleSection() {
               Category
             </label>
 
-            <div className="relative">
-              <select className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-4 text-lg text-gray-800 outline-none">
-                <option>Highlight</option>
-                <option>Cat</option>
-                <option>Inspiration</option>
-                <option>General</option>
-              </select>
+            <Select value="Highlight">
+  <SelectTrigger className="w-full py-3 rounded-sm text-muted-foreground">
+    <SelectValue placeholder="Select category" />
+  </SelectTrigger>
 
-              <ChevronDown
-                size={22}
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-800"
-              />
-            </div>
+  <SelectContent>
+    {categories.map((category) => {
+      return (
+        <SelectItem key={category} value={category}>
+          {category}
+        </SelectItem>
+      );
+    })}
+  </SelectContent>
+</Select>
           </div>
         </div>
       </div>
