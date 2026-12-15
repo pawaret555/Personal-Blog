@@ -1,9 +1,26 @@
-import { Search} from "lucide-react"
-import BlogCard from "./BlogCard"
+
+import { useState } from "react";
+import { Search } from "lucide-react";
+import BlogCard from "./BlogCard";
 import { blogPosts } from "@/data/blogPosts";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+
 function ArticleSection() {
+  const [selectedCategory, setSelectedCategory] = useState("Highlight");
+
+  const filteredPosts =
+  selectedCategory === "Highlight"
+    ? blogPosts
+    : blogPosts.filter((post) => post.category === selectedCategory);
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 md:px-8 md:py-16">
 
@@ -19,20 +36,22 @@ function ArticleSection() {
 
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
-          {categories.map((category) => {
-            return (
-                 <button
-                        key={category}
-                        className={`rounded-lg px-4 py-3 text-sm ${
-                        category === "Highlight"
-                        ? "bg-[#DCD9D5] text-gray-800"
-                        : "text-white"
-                     }`}
-                         >
-                   {category}
-                 </button>
-                    );
-                  })}
+            {categories.map((category) => {
+              return (
+                <button
+                  key={category}
+                  disabled={selectedCategory === category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-lg px-4 py-3 text-sm ${
+                    selectedCategory === category
+                      ? "bg-[#DCD9D5] text-gray-800 cursor-not-allowed"
+                      : "text-white hover:bg-[#3A3A3A]"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
 
           {/* Search Input */}
@@ -65,46 +84,47 @@ function ArticleSection() {
               Category
             </label>
 
-            <Select value="Highlight">
-  <SelectTrigger className="w-full py-3 rounded-sm text-muted-foreground">
-    <SelectValue placeholder="Select category" />
-  </SelectTrigger>
+            <Select
+              value={selectedCategory}
+              onValueChange={setSelectedCategory}
+            >
+              <SelectTrigger className="w-full py-3 rounded-sm text-muted-foreground">
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
 
-  <SelectContent>
-    {categories.map((category) => {
-      return (
-        <SelectItem key={category} value={category}>
-          {category}
-        </SelectItem>
-      );
-    })}
-  </SelectContent>
-</Select>
+              <SelectContent>
+                {categories.map((category) => {
+                  return (
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>
 
-        
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-{blogPosts.map((post) => {
-    return (
-      <BlogCard
-        key={post.id}
-        image={post.image}
-        category={post.category}
-        title={post.title}
-        description={post.description}
-        author={post.author}
-        date={post.date}
-      />
-    );
-  })}
-</div>
+      {/* Article Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        {filteredPosts.map((post) => {
+          return (
+            <BlogCard
+              key={post.id}
+              image={post.image}
+              category={post.category}
+              title={post.title}
+              description={post.description}
+              author={post.author}
+              date={post.date}
+            />
+          );
+        })}
+      </div>
 
-
-      
     </section>
-  )
+  );
 }
 
-export default ArticleSection
+export default ArticleSection;
