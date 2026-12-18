@@ -5,7 +5,7 @@ import ArticleSection from "./components/ui/ArticleSection"
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#EFA3A3] text-white">
+    <div className="min-h-screen flex flex-col text-white">
     <header>
       <NavBar/>
     </header>

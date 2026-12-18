@@ -128,3 +128,17 @@
     @apply font-sans;
     }
 }
+body {
+  background-image:
+    linear-gradient(
+      rgba(15, 10, 15, 0.25),
+      rgba(15, 10, 15, 0.25)
+    ),
+    url("/images/background v.1.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
