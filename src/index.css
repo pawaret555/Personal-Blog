@@ -131,14 +131,18 @@
 body {
   background-image:
     linear-gradient(
-      rgba(15, 10, 15, 0.25),
-      rgba(15, 10, 15, 0.25)
+      180deg,
+      rgba(16, 21, 37, 0.35) 0%,
+      rgba(37, 36, 61, 0.25) 50%,
+      rgba(16, 21, 37, 0.50) 100%
     ),
-    url("/images/background v.1.png");
+    url("/images/background%20v.1.png");
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
+
   min-height: 100vh;
+  margin: 0;
 }

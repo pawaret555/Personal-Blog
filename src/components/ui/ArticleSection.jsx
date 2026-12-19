@@ -147,7 +147,7 @@ function ArticleSection() {
       </div>
 
       {/* Article Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 mt-8 items-stretch">
         {posts.map((post) => {
           return (
             <BlogCard

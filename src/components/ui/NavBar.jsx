@@ -26,21 +26,25 @@ function NavBar() {
         </button>
       </div>
 
-      {/* Mobile Dropdown */}
-      <div className="md:hidden">
+           {/* Mobile Dropdown */}
+           <div className="md:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="p-2 rounded-md border border-black text-black hover:bg-[#DCDCDC] transition">
-              <Menu size={22} />
+            <button className="p-2.5 rounded-lg border border-black text-black hover:bg-[#DCDCDC] transition">
+              <Menu size={24} />
             </button>
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent align="end" className="w-36">
-            <DropdownMenuItem>
+          <DropdownMenuContent
+            align="end"
+            sideOffset={10}
+            className="w-56 p-2 rounded-xl border border-black bg-[#FFCC99] shadow-lg"
+          >
+            <DropdownMenuItem className="px-4 py-3 text-base font-medium rounded-lg cursor-pointer focus:bg-black focus:text-white">
               Log in
             </DropdownMenuItem>
 
-            <DropdownMenuItem>
+            <DropdownMenuItem className="px-4 py-3 text-base font-medium rounded-lg cursor-pointer focus:bg-black focus:text-white">
               Sign up
             </DropdownMenuItem>
           </DropdownMenuContent>
