@@ -126,6 +126,9 @@
     }
   html {
     @apply font-sans;
+    
+    overscroll-behavior-y: none;
+    
     }
 }
 body {
@@ -144,7 +147,7 @@ body {
   
 
   background-attachment: scroll;
-
-  min-height: 100vh;
+  background-color: #101525;
+  min-height: 100svh;
   margin: 0;
 }
