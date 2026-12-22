@@ -12,6 +12,7 @@ import {
   AlertDialogFooter,
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
 
 function ViewPostPage() {
   const [post, setPost] = useState(null);
@@ -36,6 +37,31 @@ function ViewPostPage() {
     if (!isLoggedIn) {
       setIsLoginDialogOpen(true);
     }
+  }
+
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success("คัดลอกลิงก์บทความไปยัง Clipboard แล้ว");
+    } catch (error) {
+      toast.error("ไม่สามารถคัดลอกลิงก์ได้");
+    }
+  }
+
+  function handleShare(platform) {
+    const articleUrl = encodeURIComponent(window.location.href);
+  
+    const shareUrls = {
+      facebook: `https://www.facebook.com/share.php?u=${articleUrl}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${articleUrl}`,
+      twitter: `https://www.twitter.com/share?&url=${articleUrl}`,
+    };
+  
+    window.open(
+      shareUrls[platform],
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   if (!post) {
@@ -93,6 +119,43 @@ function ViewPostPage() {
 
           </div>
         </article>
+
+        {/* Share Section */}
+<section className="rounded-xl bg-[#58303D] p-6 shadow-lg">
+  <h2 className="mb-4 text-xl font-bold text-white">
+    Share this article
+  </h2>
+
+  <div className="flex flex-wrap gap-3">
+    <button
+      onClick={handleCopyLink}
+      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+    >
+      Copy Link
+    </button>
+
+    <button
+      onClick={() => handleShare("facebook")}
+      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+    >
+      Facebook
+    </button>
+
+    <button
+      onClick={() => handleShare("linkedin")}
+      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+    >
+      LinkedIn
+    </button>
+
+    <button
+      onClick={() => handleShare("twitter")}
+      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+    >
+      X / Twitter
+    </button>
+  </div>
+</section>
 
         {/* Interaction Section */}
         <section className="rounded-xl bg-[#58303D] p-6 shadow-lg">

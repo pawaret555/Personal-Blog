@@ -4,9 +4,12 @@ import { Footer } from "./components/ui/Footer"
 import ArticleSection from "./components/ui/ArticleSection"
 import { Routes, Route } from "react-router-dom";
 import ViewPostPage from "./pages/ViewPostPage";
+import { Toaster } from "@/components/ui/sonner";
 
 function App() {
   return (
+    <>
+    <Toaster/>
     <Routes>
       <Route
         path="/"
@@ -27,11 +30,13 @@ function App() {
       }
     />
 
+     
      <Route
       path="/post/view/:id"
       element={<ViewPostPage />}
      />
     </Routes>
+    </>
            )
      }
 
