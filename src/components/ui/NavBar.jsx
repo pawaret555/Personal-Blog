@@ -29,11 +29,9 @@ function NavBar() {
            {/* Mobile Dropdown */}
            <div className="md:hidden">
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="p-2.5 rounded-lg border border-black text-black hover:bg-[#DCDCDC] transition">
-              <Menu size={24} />
-            </button>
-          </DropdownMenuTrigger>
+        <DropdownMenuTrigger className="p-2.5 rounded-lg border border-black text-black hover:bg-[#DCDCDC] transition">
+         <Menu size={24} />
+        </DropdownMenuTrigger>
 
           <DropdownMenuContent
             align="end"
