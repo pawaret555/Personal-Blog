@@ -22,10 +22,12 @@ function ArticleSection() {
   const [isLoading, setIsLoading] = useState(false);
 
   const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [searchedKeyword, setSearchedKeyword] = useState("");
 
   async function fetchPosts(category, page, loadMore = false, keyword = "") {
     setIsLoading(true);
-
+  
     try {
       const response = await axios.get(
         "https://blog-post-project-api.vercel.app/posts",
@@ -38,7 +40,9 @@ function ArticleSection() {
           },
         }
       );
-
+  
+      setSearchedKeyword(keyword);
+  
       if (loadMore) {
         setPosts((prevPosts) => [
           ...prevPosts,
@@ -47,7 +51,7 @@ function ArticleSection() {
       } else {
         setPosts(response.data.posts);
       }
-
+  
       setNextPage(response.data.nextPage);
     } catch (error) {
       console.error("Failed to fetch posts:", error);
@@ -58,32 +62,38 @@ function ArticleSection() {
     }
   }
 
-  useEffect(() => {
-    setIsLoading(true);
+  // Debounce Search
+useEffect(() => {
+  const timeout = setTimeout(() => {
+    setDebouncedSearch(searchInput.trim());
+  }, 400);
 
-    const timeout = setTimeout(() => {
-      setPosts([]);
-      setNextPage(null);
+  return () => clearTimeout(timeout);
+}, [searchInput]);
 
-      fetchPosts(
-        selectedCategory,
-        1,
-        false,
-        searchInput.trim()
-      );
-    }, 400);
-
-    return () => clearTimeout(timeout);
-  }, [selectedCategory, searchInput]);
+// Fetch Posts
+useEffect(() => {
+  fetchPosts(
+    selectedCategory,
+    1,
+    false,
+    debouncedSearch
+  );
+}, [selectedCategory, debouncedSearch]);
 
   // Search Dropdown
   function SearchDropdown() {
     if (!searchInput.trim()) return null;
-
+  
+    const isSearching =
+      searchInput.trim() !== debouncedSearch ||
+      debouncedSearch !== searchedKeyword ||
+      isLoading;
+  
     return (
       <div className="absolute top-full left-0 z-50 mt-2 w-full max-h-80 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
-
-        {isLoading ? (
+  
+        {isSearching ? (
           <p className="p-3 text-sm text-gray-500">
             Searching...
           </p>
@@ -102,7 +112,7 @@ function ArticleSection() {
             No articles found.
           </p>
         )}
-
+  
       </div>
     );
   }
