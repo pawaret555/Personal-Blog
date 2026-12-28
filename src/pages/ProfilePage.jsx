@@ -12,9 +12,19 @@ const mockUser = {
 };
 
 function ProfilePage() {
-  const [formData, setFormData] = useState(mockUser);
+  const [formData, setFormData] = useState(() => {
+    try {
+      const savedProfile = localStorage.getItem("profile");
 
-  // จัดการเมื่อมีการเปลี่ยนแปลงข้อมูล
+      return savedProfile
+        ? { ...mockUser, ...JSON.parse(savedProfile) }
+        : mockUser;
+    } catch (error) {
+      console.error("Failed to load profile:", error);
+      return mockUser;
+    }
+  });
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -24,7 +34,6 @@ function ProfilePage() {
     }));
   };
 
-  // จัดการเมื่ออัปโหลดรูปภาพ
   const handleImageChange = (e) => {
     const file = e.target.files[0];
 
@@ -32,6 +41,12 @@ function ProfilePage() {
 
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image size must be less than 2MB");
+      e.target.value = "";
       return;
     }
 
@@ -44,14 +59,34 @@ function ProfilePage() {
       }));
     };
 
+    reader.onerror = () => {
+      toast.error("Failed to upload image");
+    };
+
     reader.readAsDataURL(file);
   };
 
-  // จัดการเมื่อกด Save
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    toast.success("Profile updated successfully!");
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name");
+      return;
+    }
+
+    if (!formData.email.trim()) {
+      toast.error("Please enter your email");
+      return;
+    }
+
+    try {
+      localStorage.setItem("profile", JSON.stringify(formData));
+
+      toast.success("Profile updated successfully!");
+    } catch (error) {
+      console.error("Failed to save profile:", error);
+      toast.error("Unable to save profile. Storage may be full.");
+    }
   };
 
   return (
@@ -64,10 +99,8 @@ function ProfilePage() {
 
         <div className="flex flex-col md:flex-row gap-6">
 
-          {/* Sidebar */}
           <Sidebar />
 
-          {/* Profile Form */}
           <main className="flex-1 bg-[#21151B] rounded-xl p-6">
 
             <h2 className="text-2xl font-bold mb-6">
@@ -76,7 +109,6 @@ function ProfilePage() {
 
             <form onSubmit={handleSubmit}>
 
-              {/* Profile Picture */}
               <div className="flex flex-col items-center mb-8">
 
                 <div className="w-28 h-28 rounded-full bg-[#58303D] flex items-center justify-center overflow-hidden">
@@ -108,7 +140,6 @@ function ProfilePage() {
                 </label>
               </div>
 
-              {/* Name */}
               <div className="mb-5">
                 <label className="block mb-2">
                   Name
@@ -123,7 +154,6 @@ function ProfilePage() {
                 />
               </div>
 
-              {/* Email */}
               <div className="mb-5">
                 <label className="block mb-2">
                   Email
@@ -138,7 +168,6 @@ function ProfilePage() {
                 />
               </div>
 
-              {/* Bio */}
               <div className="mb-6">
                 <label className="block mb-2">
                   Bio
@@ -153,7 +182,6 @@ function ProfilePage() {
                 />
               </div>
 
-              {/* Save Button */}
               <button
                 type="submit"
                 className="px-6 py-3 bg-[#FFCC99] text-black font-semibold rounded-lg hover:bg-[#EFA3A3] transition"
