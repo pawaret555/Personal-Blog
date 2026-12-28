@@ -1,4 +1,5 @@
 
+import { useState, useEffect } from "react";
 import {
   Menu,
   Bell,
@@ -21,20 +22,46 @@ import {
 function NavBar() {
   const navigate = useNavigate();
 
-  // Mock Notifications
+  const [profile, setProfile] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("profile")) || {
+        name: "Pawaret",
+        avatar: null,
+      };
+    } catch {
+      return { name: "Pawaret", avatar: null };
+    }
+  });
+
+  useEffect(() => {
+    const updateProfile = () => {
+      try {
+        const savedProfile = localStorage.getItem("profile");
+
+        if (savedProfile) {
+          setProfile(JSON.parse(savedProfile));
+        }
+      } catch (error) {
+        console.error("Failed to load profile:", error);
+      }
+    };
+
+    // อัปเดตเมื่อกลับมาจากหน้า Profile
+    window.addEventListener("focus", updateProfile);
+
+    // อัปเดตเมื่อ localStorage เปลี่ยนจากแท็บอื่น
+    window.addEventListener("storage", updateProfile);
+
+    return () => {
+      window.removeEventListener("focus", updateProfile);
+      window.removeEventListener("storage", updateProfile);
+    };
+  }, []);
+
   const notifications = [
-    {
-      id: 1,
-      message: "Welcome to AFTER HOURS!",
-    },
-    {
-      id: 2,
-      message: "Your profile is ready.",
-    },
-    {
-      id: 3,
-      message: "New articles are waiting for you.",
-    },
+    { id: 1, message: "Welcome to AFTER HOURS!" },
+    { id: 2, message: "Your profile is ready." },
+    { id: 3, message: "New articles are waiting for you." },
   ];
 
   const handleLogout = () => {
@@ -45,7 +72,6 @@ function NavBar() {
   return (
     <nav className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3 md:px-8 md:py-4 bg-[#FFCC99] border-b border-gray-600">
 
-      {/* Logo */}
       <Link
         to="/"
         className="text-xl md:text-2xl font-bold text-gray-900"
@@ -53,15 +79,13 @@ function NavBar() {
         AFTER HOURS.
       </Link>
 
-      {/* Right Menu */}
       <div className="flex items-center gap-3">
 
-        {/* Notification Dropdown */}
+        {/* Notification */}
         <DropdownMenu>
           <DropdownMenuTrigger className="relative p-2 rounded-full text-black hover:bg-[#EFA3A3] transition">
             <Bell size={22} />
 
-            {/* Notification Badge */}
             <span className="absolute top-0 right-0 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">
               {notifications.length}
             </span>
@@ -91,8 +115,20 @@ function NavBar() {
         <div className="hidden md:block">
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-2 px-3 py-2 rounded-full border border-black text-black hover:bg-[#EFA3A3] transition">
-              <UserRound size={20} />
-              <span className="font-medium">Pawaret</span>
+
+              {profile.avatar ? (
+                <img
+                  src={profile.avatar}
+                  alt="Profile"
+                  className="w-6 h-6 rounded-full object-cover"
+                />
+              ) : (
+                <UserRound size={20} />
+              )}
+
+              <span className="font-medium">
+                {profile.name}
+              </span>
             </DropdownMenuTrigger>
 
             <DropdownMenuContent

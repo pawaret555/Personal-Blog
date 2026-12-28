@@ -1,5 +1,5 @@
 
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
@@ -50,13 +50,13 @@ function ViewPostPage() {
 
   function handleShare(platform) {
     const articleUrl = encodeURIComponent(window.location.href);
-  
+
     const shareUrls = {
       facebook: `https://www.facebook.com/share.php?u=${articleUrl}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${articleUrl}`,
       twitter: `https://www.twitter.com/share?&url=${articleUrl}`,
     };
-  
+
     window.open(
       shareUrls[platform],
       "_blank",
@@ -67,12 +67,23 @@ function ViewPostPage() {
   if (!post) {
     return (
       <div
-        className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed"
+        className="min-h-screen flex flex-col bg-cover bg-center bg-fixed px-4 py-6"
         style={{
           backgroundImage: "url('/images/basckground v.1.png')",
         }}
       >
-        <p className="text-white text-lg">Loading article...</p>
+        <div className="mx-auto w-full max-w-4xl">
+          <Link
+            to="/"
+            className="inline-block text-2xl font-bold text-white hover:text-[#FFCC99] transition"
+          >
+            AFTER HOURS.
+          </Link>
+        </div>
+
+        <div className="flex flex-1 items-center justify-center">
+          <p className="text-white text-lg">Loading article...</p>
+        </div>
       </div>
     );
   }
@@ -85,6 +96,14 @@ function ViewPostPage() {
       }}
     >
       <div className="mx-auto max-w-4xl space-y-6">
+
+        {/* Back to Home Logo */}
+        <Link
+          to="/"
+          className="inline-block text-2xl font-bold text-white hover:text-[#FFCC99] transition"
+        >
+          AFTER HOURS.
+        </Link>
 
         {/* Article Section */}
         <article className="overflow-hidden rounded-xl bg-[#58303D] shadow-lg">
@@ -121,41 +140,41 @@ function ViewPostPage() {
         </article>
 
         {/* Share Section */}
-<section className="rounded-xl bg-[#58303D] p-6 shadow-lg">
-  <h2 className="mb-4 text-xl font-bold text-white">
-    Share this article
-  </h2>
+        <section className="rounded-xl bg-[#58303D] p-6 shadow-lg">
+          <h2 className="mb-4 text-xl font-bold text-white">
+            Share this article
+          </h2>
 
-  <div className="flex flex-wrap gap-3">
-    <button
-      onClick={handleCopyLink}
-      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
-    >
-      Copy Link
-    </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={handleCopyLink}
+              className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+            >
+              Copy Link
+            </button>
 
-    <button
-      onClick={() => handleShare("facebook")}
-      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
-    >
-      Facebook
-    </button>
+            <button
+              onClick={() => handleShare("facebook")}
+              className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+            >
+              Facebook
+            </button>
 
-    <button
-      onClick={() => handleShare("linkedin")}
-      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
-    >
-      LinkedIn
-    </button>
+            <button
+              onClick={() => handleShare("linkedin")}
+              className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+            >
+              LinkedIn
+            </button>
 
-    <button
-      onClick={() => handleShare("twitter")}
-      className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
-    >
-      X / Twitter
-    </button>
-  </div>
-</section>
+            <button
+              onClick={() => handleShare("twitter")}
+              className="rounded-lg bg-[#EFA3A3] px-5 py-2 font-medium text-[#21151B] transition hover:opacity-80"
+            >
+              X / Twitter
+            </button>
+          </div>
+        </section>
 
         {/* Interaction Section */}
         <section className="rounded-xl bg-[#58303D] p-6 shadow-lg">

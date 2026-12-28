@@ -5,7 +5,9 @@ import { toast } from "sonner";
 import Sidebar from "@/components/ui/Sidebar";
 
 function ResetPasswordPage() {
-  const [mockPassword, setMockPassword] = useState("12345678");
+  const [mockPassword, setMockPassword] = useState(() => {
+    return localStorage.getItem("mockPassword") || "12345678";
+  });
 
   const [formData, setFormData] = useState({
     currentPassword: "",
@@ -51,16 +53,27 @@ function ResetPasswordPage() {
   };
 
   const handleConfirm = () => {
-    setMockPassword(formData.newPassword);
+    try {
+      localStorage.setItem("mockPassword", formData.newPassword);
 
-    setFormData({
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    });
+      setMockPassword(formData.newPassword);
 
+      setFormData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+
+      setIsDialogOpen(false);
+
+      toast.success("Password changed successfully!");
+    } catch (error) {
+      toast.error("Unable to save new password");
+    }
+  };
+
+  const handleCancel = () => {
     setIsDialogOpen(false);
-    toast.success("Password changed successfully!");
   };
 
   return (
@@ -107,6 +120,7 @@ function ResetPasswordPage() {
                   value={formData.newPassword}
                   onChange={handleChange}
                   required
+                  minLength={8}
                   className="w-full p-3 rounded-lg bg-[#35232B] border border-[#58303D] outline-none focus:border-[#FFCC99]"
                   placeholder="Enter new password"
                 />
@@ -156,7 +170,7 @@ function ResetPasswordPage() {
             <div className="flex justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setIsDialogOpen(false)}
+                onClick={handleCancel}
                 className="px-4 py-2 rounded-lg bg-gray-600 hover:bg-gray-500 transition"
               >
                 Cancel

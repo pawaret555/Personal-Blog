@@ -10,6 +10,11 @@ import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AdminPage from "./pages/AdminPage";
+import AdminLayout from "./layouts/AdminLayout";
+import CreateArticlePage from "./pages/CreateArticlePage";
+import ArticleManagementPage from "./pages/ArticleManagementPage";
+import CategoryManagementPage from "@/pages/CategoryManagementPage";
+import NotificationsPage from "@/pages/NotificationsPage";
 
 function App() {
   return (
@@ -22,7 +27,15 @@ function App() {
     <Route path="/profile" element={<ProfilePage />} />
     <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-    <Route path="/admin" element={<AdminPage />} />
+    <Route path="/admin" element={<AdminLayout />}>
+  <Route index element={<AdminPage />} />
+  <Route path="articles" element={<ArticleManagementPage />} />
+  <Route path="articles/new" element={<CreateArticlePage />} />
+  <Route path="categories" element={<CategoryManagementPage />} />
+  <Route path="notifications" element={<NotificationsPage />} />
+  <Route path="profile" element={<ProfilePage />} />
+  <Route path="reset-password" element={<ResetPasswordPage />} />
+</Route>
 
       <Route
         path="/"
